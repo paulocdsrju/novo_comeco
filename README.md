@@ -4,7 +4,7 @@
 
 **Espaço para novos projetos e evolução em programação**
 
-![Status](https://img.shields.io/badge/Status-Planejamento-D97706?style=flat-square) ![Foco](https://img.shields.io/badge/Foco-Aprendizado-2563EB?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Prot%C3%B3tipo-2563EB?style=flat-square) ![Foco](https://img.shields.io/badge/Foco-Aprendizado-2563EB?style=flat-square)
 
 </div>
 
@@ -14,7 +14,7 @@
 
 Repositório reservado para uma nova etapa de aprendizado e desenvolvimento. A proposta é organizar ideias, registrar decisões e construir projetos progressivamente, com atenção à qualidade do código e à documentação.
 
-> **Estado atual:** repositório inicial, sem código-fonte ou tecnologia definida.
+> **Estado atual:** primeiro protótipo de console em Java: [Gerenciador de tarefas](GerenciadorTarefas.java).
 
 ## Objetivos propostos
 
@@ -25,17 +25,32 @@ Repositório reservado para uma nova etapa de aprendizado e desenvolvimento. A p
 | Qualidade | Adotar organização, documentação e boas práticas. |
 | Evolução | Registrar melhorias de forma incremental com Git. |
 
+## Primeiro projeto: gerenciador de tarefas
+
+O objetivo é praticar coleções, menus de console e validação de entradas. A primeira versão permite adicionar tarefas, listar as tarefas numeradas e encerrar o programa. Descrições vazias e opções inválidas são rejeitadas.
+
+As tarefas ficam somente na memória durante a execução. Não há banco de dados nem persistência em arquivo nesta etapa.
+
 ## Roteiro inicial
 
-- [ ] Definir o primeiro projeto e seu objetivo.
-- [ ] Escolher as tecnologias adequadas.
-- [ ] Organizar a estrutura de arquivos.
-- [ ] Desenvolver uma primeira versão funcional.
-- [ ] Documentar a instalação, a execução e os resultados.
+- [x] Definir o primeiro projeto e seu objetivo.
+- [x] Escolher Java, sem dependências externas.
+- [x] Organizar a estrutura inicial e ignorar arquivos compilados.
+- [x] Desenvolver uma primeira versão funcional.
+- [x] Documentar a execução.
+- [ ] Permitir marcar tarefas como concluídas.
+- [ ] Implementar persistência local e testes automatizados.
 
 ## Como executar
 
-Não há aplicação executável no momento. Esta seção será atualizada após a definição e implementação do primeiro projeto.
+Com um JDK instalado, execute na raiz do repositório:
+
+```bash
+javac -encoding UTF-8 GerenciadorTarefas.java
+java GerenciadorTarefas
+```
+
+Escolha `1` para adicionar, `2` para listar e `0` para sair.
 
 ## Outros projetos
 
@@ -43,7 +58,7 @@ Não há aplicação executável no momento. Esta seção será atualizada após
 | :--- | :--- |
 | [Java — Primeiros passos](https://github.com/paulocdsrju/aprendendo_java) | Exercícios iniciais e calculadora de IMC. |
 | [Java — Laboratório de exercícios](https://github.com/paulocdsrju/Aprendendo-Java) | Algoritmos e programas de console. |
-| [Dino Game](https://github.com/paulocdsrju/jogo_dino) | Projeto de jogo em planejamento. |
+| [Dino Game](https://github.com/paulocdsrju/jogo_dino) | Protótipo de corrida infinita. |
 
 ---
 
