@@ -31,6 +31,8 @@ O objetivo é praticar coleções, menus de console e validação de entradas. A
 
 As tarefas ficam somente na memória durante a execução. Não há banco de dados nem persistência em arquivo nesta etapa.
 
+A opção `3` marca uma tarefa como concluída; a listagem exibe `[x]` para concluídas e `[ ]` para pendentes.
+
 ## Roteiro inicial
 
 - [x] Definir o primeiro projeto e seu objetivo.
@@ -38,7 +40,7 @@ As tarefas ficam somente na memória durante a execução. Não há banco de dad
 - [x] Organizar a estrutura inicial e ignorar arquivos compilados.
 - [x] Desenvolver uma primeira versão funcional.
 - [x] Documentar a execução.
-- [ ] Permitir marcar tarefas como concluídas.
+- [x] Permitir marcar tarefas como concluídas.
 - [ ] Implementar persistência local e testes automatizados.
 
 ## Como executar
@@ -50,7 +52,7 @@ javac -encoding UTF-8 GerenciadorTarefas.java
 java GerenciadorTarefas
 ```
 
-Escolha `1` para adicionar, `2` para listar e `0` para sair.
+Escolha `1` para adicionar, `2` para listar, `3` para concluir pelo número e `0` para sair.
 
 ## Outros projetos
 
