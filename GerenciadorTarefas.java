@@ -37,6 +37,8 @@ public class GerenciadorTarefas {
                             int numero = Integer.parseInt(scanner.nextLine().trim());
                             if (numero < 1 || numero > tarefas.size()) {
                                 System.out.println("Tarefa inexistente.");
+                            } else if (concluidas.get(numero - 1)) {
+                                System.out.println("Essa tarefa já foi concluída.");
                             } else {
                                 concluidas.set(numero - 1, true);
                                 System.out.println("Tarefa concluída.");
