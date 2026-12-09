@@ -3,9 +3,17 @@ import java.util.List;
 import java.util.Scanner;
 
 public class GerenciadorTarefas {
+    private static class Tarefa {
+        private final String descricao;
+        private boolean concluida;
+
+        private Tarefa(String descricao) {
+            this.descricao = descricao;
+        }
+    }
+
     public static void main(String[] args) {
-        List<String> tarefas = new ArrayList<>();
-        List<Boolean> concluidas = new ArrayList<>();
+        List<Tarefa> tarefas = new ArrayList<>();
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.println("NOVO COMEÇO | Gerenciador de tarefas");
             while (true) {
@@ -19,15 +27,15 @@ public class GerenciadorTarefas {
                         if (descricao.isEmpty()) {
                             System.out.println("A descrição não pode estar vazia.");
                         } else {
-                            tarefas.add(descricao);
-                            concluidas.add(false);
+                            tarefas.add(new Tarefa(descricao));
                             System.out.println("Tarefa adicionada.");
                         }
                         break;
                     case "2":
                         if (tarefas.isEmpty()) System.out.println("Nenhuma tarefa cadastrada.");
                         for (int i = 0; i < tarefas.size(); i++) {
-                            System.out.printf("%d. [%s] %s%n", i + 1, concluidas.get(i) ? "x" : " ", tarefas.get(i));
+                            Tarefa tarefa = tarefas.get(i);
+                            System.out.printf("%d. [%s] %s%n", i + 1, tarefa.concluida ? "x" : " ", tarefa.descricao);
                         }
                         break;
                     case "3":
@@ -37,11 +45,14 @@ public class GerenciadorTarefas {
                             int numero = Integer.parseInt(scanner.nextLine().trim());
                             if (numero < 1 || numero > tarefas.size()) {
                                 System.out.println("Tarefa inexistente.");
-                            } else if (concluidas.get(numero - 1)) {
-                                System.out.println("Essa tarefa já foi concluída.");
                             } else {
-                                concluidas.set(numero - 1, true);
-                                System.out.println("Tarefa concluída.");
+                                Tarefa tarefa = tarefas.get(numero - 1);
+                                if (tarefa.concluida) {
+                                    System.out.println("Essa tarefa já foi concluída.");
+                                } else {
+                                    tarefa.concluida = true;
+                                    System.out.println("Tarefa concluída.");
+                                }
                             }
                         } catch (NumberFormatException e) {
                             System.out.println("Informe um número inteiro válido.");
