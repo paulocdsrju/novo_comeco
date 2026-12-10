@@ -17,7 +17,7 @@ public class GerenciadorTarefas {
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.println("NOVO COMEÇO | Gerenciador de tarefas");
             while (true) {
-                System.out.println("\n1 - Adicionar | 2 - Listar | 3 - Concluir | 0 - Sair");
+                System.out.println("\n1 - Adicionar | 2 - Listar | 3 - Concluir | 4 - Listar pendentes | 0 - Sair");
                 if (!scanner.hasNextLine()) return;
                 switch (scanner.nextLine().trim()) {
                     case "1":
@@ -32,11 +32,7 @@ public class GerenciadorTarefas {
                         }
                         break;
                     case "2":
-                        if (tarefas.isEmpty()) System.out.println("Nenhuma tarefa cadastrada.");
-                        for (int i = 0; i < tarefas.size(); i++) {
-                            Tarefa tarefa = tarefas.get(i);
-                            System.out.printf("%d. [%s] %s%n", i + 1, tarefa.concluida ? "x" : " ", tarefa.descricao);
-                        }
+                        listar(tarefas, false);
                         break;
                     case "3":
                         System.out.print("Número da tarefa: ");
@@ -58,6 +54,9 @@ public class GerenciadorTarefas {
                             System.out.println("Informe um número inteiro válido.");
                         }
                         break;
+                    case "4":
+                        listar(tarefas, true);
+                        break;
                     case "0":
                         System.out.println("Até logo!");
                         return;
@@ -65,6 +64,19 @@ public class GerenciadorTarefas {
                         System.out.println("Opção inválida.");
                 }
             }
+        }
+    }
+
+    private static void listar(List<Tarefa> tarefas, boolean apenasPendentes) {
+        boolean exibiu = false;
+        for (int i = 0; i < tarefas.size(); i++) {
+            Tarefa tarefa = tarefas.get(i);
+            if (apenasPendentes && tarefa.concluida) continue;
+            System.out.printf("%d. [%s] %s%n", i + 1, tarefa.concluida ? "x" : " ", tarefa.descricao);
+            exibiu = true;
+        }
+        if (!exibiu) {
+            System.out.println(apenasPendentes ? "Nenhuma tarefa pendente." : "Nenhuma tarefa cadastrada.");
         }
     }
 }
