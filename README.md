@@ -52,7 +52,16 @@ javac -encoding UTF-8 GerenciadorTarefas.java
 java GerenciadorTarefas
 ```
 
-Escolha `1` para adicionar, `2` para listar, `3` para concluir pelo número e `0` para sair.
+Escolha `1` para adicionar, `2` para listar todas, `3` para concluir pelo número, `4` para listar apenas pendentes ou `0` para sair. A opção `4` mantém os números da lista completa: se a tarefa 1 estiver concluída e a 2 pendente, a lista filtrada continuará mostrando `2. [ ]` para a segunda tarefa.
+
+### Como rodar os testes de console
+
+```bash
+javac -encoding UTF-8 GerenciadorTarefas.java TesteGerenciadorTarefas.java
+java TesteGerenciadorTarefas
+```
+
+Os quatro testes automatizados cobrem lista vazia, descrição em branco, inclusão e conclusão de tarefa, e entradas inválidas.
 
 ## Outros projetos
 
