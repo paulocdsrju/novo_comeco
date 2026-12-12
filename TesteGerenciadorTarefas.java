@@ -13,10 +13,18 @@ public class TesteGerenciadorTarefas {
                 "[ ] Estudar Java", "Tarefa concluída.", "[x] Estudar Java");
         verificar("3\n99\n3\nabc\n8\n0\n", "Tarefa inexistente.",
                 "Informe um número inteiro válido.", "Opção inválida.");
-        System.out.println("4 fluxos de console aprovados.");
+        verificar("4\n0\n", "Nenhuma tarefa pendente.");
+        String pendentes = verificar("1\nComprar pão\n1\nPagar conta\n1\nEstudar Java\n3\n2\n4\n0\n",
+                "Tarefa concluída.", "1. [ ] Comprar pão", "3. [ ] Estudar Java");
+        if (pendentes.contains("2. [")) {
+            throw new AssertionError("O filtro exibiu uma tarefa concluída ou renumerou a lista.");
+        }
+        verificar("1\nPagar conta\n3\n1\n3\n1\n4\n0\n",
+                "Tarefa concluída.", "Essa tarefa já foi concluída.", "Nenhuma tarefa pendente.");
+        System.out.println("7 fluxos de console aprovados.");
     }
 
-    private static void verificar(String entrada, String... esperados) {
+    private static String verificar(String entrada, String... esperados) {
         InputStream entradaOriginal = System.in;
         PrintStream saidaOriginal = System.out;
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
@@ -37,5 +45,6 @@ public class TesteGerenciadorTarefas {
             }
             posicao = encontrado + esperado.length();
         }
+        return resultado;
     }
 }
