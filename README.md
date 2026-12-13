@@ -41,7 +41,8 @@ A opção `3` marca uma tarefa como concluída; a listagem exibe `[x]` para conc
 - [x] Desenvolver uma primeira versão funcional.
 - [x] Documentar a execução.
 - [x] Permitir marcar tarefas como concluídas.
-- [ ] Implementar persistência local e testes automatizados.
+- [x] Adicionar testes automatizados dos fluxos de console.
+- [ ] Implementar persistência local.
 
 ## Como executar
 
@@ -61,7 +62,7 @@ javac -encoding UTF-8 GerenciadorTarefas.java TesteGerenciadorTarefas.java
 java TesteGerenciadorTarefas
 ```
 
-Os quatro testes automatizados cobrem lista vazia, descrição em branco, inclusão e conclusão de tarefa, e entradas inválidas.
+Os sete testes automatizados cobrem lista vazia, descrição em branco, inclusão e conclusão de tarefa, entradas inválidas, filtro sem pendências, preservação da numeração no filtro e tentativa de concluir a mesma tarefa duas vezes. O programa imprime `7 fluxos de console aprovados.` quando todos passam.
 
 ## Outros projetos
 
