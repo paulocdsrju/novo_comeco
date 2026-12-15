@@ -25,7 +25,10 @@ public class TesteGerenciadorTarefas {
         if (incompleta.contains("Tarefa concluída.")) {
             throw new AssertionError("Uma conclusão sem número não deveria ser aceita.");
         }
-        System.out.println("8 fluxos de console aprovados.");
+        verificar("1\nEstudar Java\n3\n0\n3\n2\n4\n3\n1\n4\n0\n",
+                "Tarefa inexistente.", "Tarefa inexistente.", "1. [ ] Estudar Java",
+                "Tarefa concluída.", "Nenhuma tarefa pendente.");
+        System.out.println("9 fluxos de console aprovados.");
     }
 
     private static String verificar(String entrada, String... esperados) {
