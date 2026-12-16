@@ -62,7 +62,7 @@ javac -encoding UTF-8 GerenciadorTarefas.java TesteGerenciadorTarefas.java
 java TesteGerenciadorTarefas
 ```
 
-Os nove testes automatizados cobrem lista vazia, descrição em branco, inclusão e conclusão de tarefa, entradas inválidas, filtro sem pendências, preservação da numeração no filtro, tentativa de concluir a mesma tarefa duas vezes entrada interrompida ao concluir e recuperação após selecionar números fora da lista. O programa imprime `9 fluxos de console aprovados.` quando todos passam.
+Os dez testes automatizados cobrem lista vazia, descrição em branco, inclusão e conclusão de tarefa, entradas inválidas, filtro sem pendências, preservação da numeração no filtro, tentativa de concluir a mesma tarefa duas vezes entrada interrompida ao concluir recuperação após selecionar números fora da lista e comandos com espaços nas bordas. O programa imprime `10 fluxos de console aprovados.` quando todos passam.
 
 ## Outros projetos
 

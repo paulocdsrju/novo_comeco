@@ -28,7 +28,9 @@ public class TesteGerenciadorTarefas {
         verificar("1\nEstudar Java\n3\n0\n3\n2\n4\n3\n1\n4\n0\n",
                 "Tarefa inexistente.", "Tarefa inexistente.", "1. [ ] Estudar Java",
                 "Tarefa concluída.", "Nenhuma tarefa pendente.");
-        System.out.println("9 fluxos de console aprovados.");
+        verificar(" 1 \n  Gerar relatório  mensal  \n 3 \n 1 \n 2 \n 0 \n",
+                "Tarefa adicionada.", "Tarefa concluída.", "1. [x] Gerar relatório  mensal", "Até logo!");
+        System.out.println("10 fluxos de console aprovados.");
     }
 
     private static String verificar(String entrada, String... esperados) {
